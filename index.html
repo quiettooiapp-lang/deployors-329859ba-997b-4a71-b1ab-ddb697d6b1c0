@@ -3,20 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منصة "تجاري" - أنشئ متجرك الإلكتروني</title>
+    <title>منصة متجري - لمتجرك الإلكتروني</title>
     <style>
-        /* --- إعدادات عامة ومتغيرات الألوان --- */
+        /* --- المتغيرات والهوية البصرية المستوحاة من الصورة --- */
         :root {
-            --primary-color: #4f46e5; /* نيلي */
-            --primary-hover: #4338ca;
-            --secondary-color: #10b981; /* أخضر */
-            --dark-bg: #111827;
-            --light-bg: #f9fafb;
-            --text-main: #1f2937;
-            --text-light: #6b7280;
+            --primary-dark: #0f2b4c; /* الأزرق الداكن للشعار والعناوين */
+            --primary-blue: #1e3a8a; /* الأزرق الأساسي للأزرار */
+            --accent-green: #10b981; /* الأخضر للميزات والنجاح */
+            --bg-light: #f8fafc;     /* خلفية فاتحة جداً */
+            --text-main: #1e293b;
+            --text-muted: #64748b;
             --white: #ffffff;
-            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-            --radius: 12px;
+            --border-color: #e2e8f0;
+            --shadow-card: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
         }
 
         * {
@@ -27,64 +26,25 @@
         }
 
         body {
-            background-color: var(--white);
+            background-color: var(--bg-light);
             color: var(--text-main);
-            line-height: 1.6;
             overflow-x: hidden;
         }
 
-        a { text-decoration: none; color: inherit; transition: 0.3s; }
-        ul { list-style: none; }
-
-        /* --- مكونات الواجهة --- */
         .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px;
         }
 
-        .btn {
-            display: inline-block;
-            padding: 12px 28px;
-            border-radius: 50px;
-            font-weight: 600;
-            cursor: pointer;
-            border: none;
-            transition: all 0.3s ease;
-            font-size: 1rem;
-        }
-
-        .btn-primary {
-            background-color: var(--primary-color);
-            color: var(--white);
-            box-shadow: 0 4px 6px rgba(79, 70, 229, 0.3);
-        }
-
-        .btn-primary:hover {
-            background-color: var(--primary-hover);
-            transform: translateY(-2px);
-        }
-
-        .btn-outline {
-            border: 2px solid var(--primary-color);
-            color: var(--primary-color);
-            background: transparent;
-        }
-
-        .btn-outline:hover {
-            background-color: var(--primary-color);
-            color: var(--white);
-        }
-
-        /* --- الهيدر (القائمة العلوية) --- */
+        /* --- الهيدر --- */
         header {
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
+            background-color: var(--white);
+            padding: 15px 0;
             position: sticky;
             top: 0;
             z-index: 1000;
-            border-bottom: 1px solid #e5e7eb;
-            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
         }
 
         .nav-container {
@@ -94,12 +54,12 @@
         }
 
         .logo {
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 800;
-            color: var(--primary-color);
+            color: var(--primary-dark);
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         .nav-links {
@@ -107,55 +67,244 @@
             gap: 30px;
         }
 
-        .nav-links a:hover { color: var(--primary-color); }
+        .nav-links a {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 15px;
+            transition: 0.3s;
+        }
 
-        .mobile-menu-btn { display: none; font-size: 24px; cursor: pointer; }
+        .nav-links a:hover { color: var(--primary-blue); }
 
-        /* --- قسم الهيرو (الواجهة الرئيسية) --- */
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-login {
+            color: var(--primary-dark);
+            font-weight: 600;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover { background-color: #f1f5f9; }
+
+        .btn-primary {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+
+        /* --- قسم الهيرو (Hero Section) --- */
         .hero {
             padding: 80px 0;
+            min-height: 85vh;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 50px;
-            background: linear-gradient(135deg, #f0fdf4 0%, #e0e7ff 100%);
-            min-height: 80vh;
+            position: relative;
+            background: radial-gradient(circle at 90% 10%, #e0f2fe 0%, transparent 40%),
+                        radial-gradient(circle at 10% 90%, #ecfdf5 0%, transparent 40%);
         }
 
-        .hero-content { flex: 1; }
-        .hero-image { flex: 1; text-align: center; }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
 
-        .hero h1 {
+        .hero-text h1 {
             font-size: 3.5rem;
             line-height: 1.2;
+            color: var(--primary-dark);
             margin-bottom: 20px;
-            color: var(--text-main);
+            font-weight: 900;
         }
 
-        .hero p {
-            font-size: 1.2rem;
-            color: var(--text-light);
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
             margin-bottom: 30px;
-            max-width: 500px;
+            max-width: 90%;
+            line-height: 1.6;
         }
 
-        .hero-visual {
+        .hero-badges {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .badge-item {
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .btn-secondary {
+            background: white;
+            border: 1px solid var(--primary-dark);
+            color: var(--primary-dark);
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-secondary:hover { background: #f8fafc; }
+
+        .trust-indicators {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .check-icon { color: var(--accent-green); }
+
+        /* --- واجهة لوحة التحكم (Dashboard Mockup) --- */
+        .dashboard-mockup {
             background: white;
             border-radius: 20px;
+            box-shadow: var(--shadow-card);
             padding: 20px;
-            box-shadow: var(--shadow);
-            transform: rotate(-2deg);
-            transition: 0.5s;
-            border: 1px solid #e5e7eb;
+            position: relative;
+            border: 1px solid var(--border-color);
         }
-        
-        .hero-visual:hover { transform: rotate(0deg) scale(1.02); }
+
+        .mockup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .url-bar {
+            background: #f1f5f9;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-label { font-size: 12px; color: var(--text-muted); margin-bottom: 5px; }
+        .stat-value { font-size: 18px; font-weight: 800; color: var(--primary-dark); }
+
+        .chart-placeholder {
+            height: 120px;
+            background: #f8fafc;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 10px;
+            gap: 5px;
+        }
+
+        .bar { width: 12%; background: var(--primary-blue); border-radius: 4px 4px 0 0; opacity: 0.8; }
+
+        .order-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .floating-card {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
 
         /* --- قسم المميزات --- */
-        .features { padding: 80px 0; background: var(--white); }
-        .section-title { text-align: center; margin-bottom: 60px; }
-        .section-title h2 { font-size: 2.5rem; margin-bottom: 15px; }
-        .section-title p { color: var(--text-light); }
+        .features-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 60px;
+            font-weight: 800;
+        }
 
         .features-grid {
             display: grid;
@@ -164,263 +313,38 @@
         }
 
         .feature-card {
+            background: white;
             padding: 30px;
-            border-radius: var(--radius);
-            background: var(--white);
-            border: 1px solid #f3f4f6;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
             transition: 0.3s;
-            text-align: center;
         }
 
         .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: var(--shadow);
-            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
         }
 
-        .icon-box {
-            width: 70px;
-            height: 70px;
-            background: #e0e7ff;
-            color: var(--primary-color);
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+            background: #e0f2fe;
+            color: var(--primary-blue);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 30px;
+            font-size: 24px;
             margin: 0 auto 20px;
         }
 
-        /* --- قسم الباقات --- */
-        .pricing { padding: 80px 0; background: var(--light-bg); }
-        
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            align-items: center;
-        }
-
-        .price-card {
-            background: var(--white);
-            padding: 40px;
-            border-radius: 20px;
-            text-align: center;
-            border: 1px solid #e5e7eb;
-            position: relative;
-        }
-
-        .price-card.popular {
-            border: 2px solid var(--primary-color);
-            transform: scale(1.05);
-            box-shadow: var(--shadow);
-            z-index: 2;
-        }
-
-        .badge {
-            position: absolute;
-            top: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--primary-color);
-            color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .price { font-size: 3rem; font-weight: 800; color: var(--text-main); margin: 20px 0; }
-        .price span { font-size: 1rem; color: var(--text-light); font-weight: normal; }
-        
-        .features-list { text-align: right; margin: 30px 0; }
-        .features-list li { margin-bottom: 10px; color: var(--text-light); display: flex; align-items: center; gap: 10px; }
-        .check { color: var(--secondary-color); }
-
-        /* --- محاكاة المتجر (تفاعلي) --- */
-        .store-preview-section { padding: 80px 0; text-align: center; }
-        .preview-container {
-            margin-top: 40px;
-            border: 1px solid #ddd;
-            border-radius: 10px;
-            overflow: hidden;
-            background: white;
-            min-height: 400px;
-            position: relative;
-        }
-        .preview-header {
-            background: #f8f9fa;
-            padding: 10px;
-            border-bottom: 1px solid #eee;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .preview-content { padding: 40px; }
-        .demo-product {
-            display: inline-block;
-            width: 200px;
-            background: #fff;
-            border: 1px solid #eee;
-            padding: 10px;
-            margin: 10px;
-            border-radius: 8px;
-        }
-        .demo-img { height: 150px; background: #eee; margin-bottom: 10px; border-radius: 4px; }
-
-        /* --- الفوتر --- */
-        footer {
-            background: var(--dark-bg);
-            color: #d1d5db;
-            padding: 60px 0 20px;
-        }
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 40px;
-            margin-bottom: 40px;
-        }
-        .footer-col h3 { color: var(--white); margin-bottom: 20px; }
-        .footer-col ul li { margin-bottom: 10px; }
-        .footer-col ul li a:hover { color: var(--white); }
-        .copyright { text-align: center; border-top: 1px solid #374151; padding-top: 20px; font-size: 14px; }
-
-        /* --- نافذة تسجيل الدخول (Modal) --- */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 2000;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-        }
-
-        .modal-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .modal-content {
-            background: white;
-            padding: 40px;
-            border-radius: 20px;
-            width: 90%;
-            max-width: 450px;
-            position: relative;
-            transform: translateY(20px);
-            transition: transform 0.3s ease;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-        }
-
-        .modal-overlay.active .modal-content {
-            transform: translateY(0);
-        }
-
-        .close-modal {
-            position: absolute;
-            top: 15px;
-            left: 15px;
-            font-size: 24px;
-            cursor: pointer;
-            color: #9ca3af;
-        }
-
-        .form-group { margin-bottom: 20px; text-align: right; }
-        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-main); }
-        .form-group input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            font-size: 16px;
-            transition: border-color 0.3s;
-        }
-        .form-group input:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
-        }
-
-        /* --- لوحة التحكم (Dashboard) --- */
-        #dashboard-view {
-            display: none;
-            min-height: 100vh;
-            background: #f3f4f6;
-        }
-        
-        .dashboard-header {
-            background: white;
-            padding: 15px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        }
-
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: 250px 1fr;
-            min-height: calc(100vh - 70px);
-        }
-
-        .sidebar {
-            background: white;
-            padding: 20px;
-            border-left: 1px solid #e5e7eb;
-        }
-
-        .sidebar-menu li {
-            padding: 12px 15px;
-            margin-bottom: 5px;
-            border-radius: 8px;
-            cursor: pointer;
-            color: var(--text-light);
-            transition: 0.2s;
-        }
-
-        .sidebar-menu li:hover, .sidebar-menu li.active {
-            background: #e0e7ff;
-            color: var(--primary-color);
-            font-weight: 600;
-        }
-
-        .main-content { padding: 30px; }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            background: white;
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-        }
-
-        .stat-value { font-size: 2rem; font-weight: 800; color: var(--text-main); }
-        .stat-label { color: var(--text-light); font-size: 0.9rem; }
-
-        /* --- التجاوب (Responsive) --- */
-        @media (max-width: 768px) {
-            .hero { flex-direction: column; text-align: center; padding: 40px 0; }
-            .hero h1 { font-size: 2.5rem; }
-            .hero p { margin: 0 auto 30px; }
-            .nav-links { display: none; }
-            .mobile-menu-btn { display: block; }
-            .price-card.popular { transform: scale(1); }
-            .dashboard-grid { grid-template-columns: 1fr; }
-            .sidebar { display: none; } /* تبسيط للجوال */
+        /* --- التجاوب --- */
+        @media (max-width: 992px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .hero-badges, .cta-group, .trust-indicators { justify-content: center; }
+            .dashboard-mockup { margin-top: 40px; }
+            .floating-card { display: none; }
         }
     </style>
 </head>
@@ -430,431 +354,190 @@
     <header>
         <div class="container nav-container">
             <div class="logo">
-                <span style="font-size: 30px;">🛍️</span>
-                تجاري
+                <span style="font-size: 28px;">🛍️</span>
+                متاجر
             </div>
             <nav class="nav-links">
-                <a href="#features">المميزات</a>
-                <a href="#pricing">الباقات</a>
-                <a href="#stories">قصص نجاح</a>
-                <a href="#contact">تواصل معنا</a>
+                <a href="#">الرئيسية</a>
+                <a href="#">المميزات</a>
+                <a href="#">الأسعار</a>
+                <a href="#">الأسئلة الشائعة</a>
+                <a href="#">تواصل معنا</a>
             </nav>
             <div class="auth-buttons">
-                <button class="btn btn-outline" id="loginBtn" onclick="openLoginModal()">دخول</button>
-                <button class="btn btn-primary" id="signupBtn" onclick="document.getElementById('pricing').scrollIntoView({behavior: 'smooth'})">أنشئ متجرك</button>
-                <button class="btn btn-outline" id="logoutBtn" style="display: none;" onclick="logout()">تسجيل خروج</button>
+                <a href="#" class="btn-login" onclick="alert('تم فتح صفحة تسجيل الدخول')">تسجيل الدخول</a>
+                <a href="#" class="btn-primary" onclick="document.getElementById('features').scrollIntoView({behavior: 'smooth'})">أنشئ متجرك</a>
             </div>
-            <div class="mobile-menu-btn">☰</div>
         </div>
     </header>
 
-    <!-- المحتوى الرئيسي (الصفحة العامة) -->
-    <div id="public-view">
-        <!-- واجهة الهيرو -->
-        <section class="hero">
-            <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; width: 100%;">
-                <div class="hero-content">
-                    <h1>أطلق مشروعك التجاري <br> في أقل من 24 ساعة</h1>
-                    <p>منصة "تجاري" توفر لك كل ما تحتاجه لإنشاء متجر إلكتروني احترافي، إدارة المنتجات، الدفع الإلكتروني، والشحن بضغطة زر.</p>
-                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
-                        <button class="btn btn-primary" onclick="document.getElementById('pricing').scrollIntoView({behavior: 'smooth'})">ابدأ تجربة مجانية</button>
-                        <button class="btn btn-outline" onclick="togglePreview()">شاهد كيف يعمل</button>
-                    </div>
-                    <p style="font-size: 0.9rem; margin-top: 15px; color: var(--secondary-color);">✓ لا تحتاج لبطاقة ائتمان للتجربة</p>
-                </div>
-                <div class="hero-image">
-                    <div class="hero-visual">
-                        <!-- رسم توضيحي بسيط باستخدام CSS -->
-                        <div style="background: #f3f4f6; height: 300px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-direction: column;">
-                            <div style="font-size: 80px;">🚀</div>
-                            <h3 style="margin-top: 20px; color: var(--text-main);">متجرك جاهز الآن</h3>
-                            <div style="display: flex; gap: 10px; margin-top: 20px;">
-                                <span style="background: #dcfce7; color: #166534; padding: 5px 10px; border-radius: 20px; font-size: 12px;">مدى</span>
-                                <span style="background: #dcfce7; color: #166534; padding: 5px 10px; border-radius: 20px; font-size: 12px;">Apple Pay</span>
-                                <span style="background: #dcfce7; color: #166534; padding: 5px 10px; border-radius: 20px; font-size: 12px;">Aramex</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- قسم المميزات -->
-        <section id="features" class="features">
-            <div class="container">
-                <div class="section-title">
-                    <h2>كل ما يحتاجه التاجر في مكان واحد</h2>
-                    <p>نهتم بالتفاصيل التقنية لتتمكن أنت من التركيز على نمو أعمالك</p>
-                </div>
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="icon-box">🎨</div>
-                        <h3>تصميم سهل ومتجاوب</h3>
-                        <p>قوالب جاهزة وعصرية تتناسب مع جميع الأجهزة (موبايل، تابلت، كمبيوتر) دون الحاجة لكتابة كود.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="icon-box">💳</div>
-                        <h3>بوابات دفع متعددة</h3>
-                        <p>ربط فوري مع مدى، فيزا، ماستركارد، Apple Pay، و STC Pay لضمان وصول أموالك بأمان.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="icon-box">🚚</div>
-                        <h3>شحن ذكي</h3>
-                        <p>ربط مع شركات الشحن المحلية والدولية لحساب التكلفة تلقائياً وإنشاء بوليصات الشحن بضغطة زر.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="icon-box">📊</div>
-                        <h3>لوحة تحكم شاملة</h3>
-                        <p>أدر طلباتك، مخزونك، وعملائك من لوحة تحكم عربية سهلة الاستخدام مع تقارير تفصيلية.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="icon-box">📢</div>
-                        <h3>تسويق ومبيعات</h3>
-                        <p>أدوات لخصومات، كوبونات، وتكامل مباشر مع منصات التواصل الاجتماعي لزيادة المبيعات.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="icon-box">🛡️</div>
-                        <h3>أمان وحماية</h3>
-                        <p>شهادات SSL مجانية وحماية قوية لبيانات عملائك لضمان تجربة تسوق آمنة وموثوقة.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- قسم الباقات -->
-        <section id="pricing" class="pricing">
-            <div class="container">
-                <div class="section-title">
-                    <h2>باقات تناسب طموحك</h2>
-                    <p>اختر الباقة المناسبة لحجم نشاطك التجاري</p>
-                </div>
-                <div class="pricing-grid">
-                    <!-- باقة مجانية -->
-                    <div class="price-card">
-                        <h3>الباقة المجانية</h3>
-                        <div class="price">0 <span>ر.س / شهر</span></div>
-                        <p>للمبتدئين والهواة</p>
-                        <ul class="features-list">
-                            <li><span class="check">✔</span> 10 منتجات كحد أقصى</li>
-                            <li><span class="check">✔</span> دومين فرعي مجاني</li>
-                            <li><span class="check">✔</span> دعم فني عبر البريد</li>
-                            <li style="color: #ccc;">✖</li>
-                        </ul>
-                        <button class="btn btn-outline w-full">سجل الآن</button>
-                    </div>
-
-                    <!-- الباقة الاحترافية -->
-                    <div class="price-card popular">
-                        <div class="badge">الأكثر طلباً</div>
-                        <h3>الباقة الاحترافية</h3>
-                        <div class="price">199 <span>ر.س / شهر</span></div>
-                        <p>للتجار النشطين</p>
-                        <ul class="features-list">
-                            <li><span class="check">✔</span> منتجات غير محدودة</li>
-                            <li><span class="check">✔</span> دومين خاص (com / sa)</li>
-                            <li><span class="check">✔</span> تقارير متقدمة</li>
-                            <li><span class="check">✔</span> ربط شركات الشحن</li>
-                        </ul>
-                        <button class="btn btn-primary w-full">اشترك الآن</button>
-                    </div>
-
-                    <!-- باقة الشركات -->
-                    <div class="price-card">
-                        <h3>باقة الشركات</h3>
-                        <div class="price">499 <span>ر.س / شهر</span></div>
-                        <p>للأعمال الكبيرة</p>
-                        <ul class="features-list">
-                            <li><span class="check">✔</span> كل مميزات الاحترافية</li>
-                            <li><span class="check">✔</span> API كامل</li>
-                            <li><span class="check">✔</span> مدير حساب مخصص</li>
-                            <li><span class="check">✔</span> أولوية في الدعم</li>
-                        </ul>
-                        <button class="btn btn-outline w-full">تواصل معنا</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- قسم المعاينة التفاعلية -->
-        <section id="preview-demo" class="store-preview-section">
-            <div class="container">
-                <div class="section-title">
-                    <h2>شاهد متجرك يتحول إلى واقع</h2>
-                    <p>اضغط على الزر أدناه لرؤية كيف ستظهر منتجاتك للعملاء</p>
-                </div>
-                
-                <button class="btn btn-primary" onclick="togglePreview()">👁️ عرض معاينة المتجر</button>
-
-                <div id="store-preview-box" class="preview-container hidden" style="margin-top: 30px;">
-                    <div class="preview-header">
-                        <span style="font-weight: bold; color: var(--primary-color);">متجر العطور الفاخرة</span>
-                        <div style="font-size: 12px; color: #666;">🛒 السلة (0)</div>
-                    </div>
-                    <div class="preview-content">
-                        <h2 style="margin-bottom: 20px;">أحدث المنتجات</h2>
-                        <div style="display: flex; flex-wrap: wrap; justify-content: center;">
-                            <!-- منتجات وهمية للمعاينة -->
-                            <div class="demo-product">
-                                <div class="demo-img" style="background: #e0e7ff;"></div>
-                                <h4>عطر العود الملكي</h4>
-                                <p style="color: var(--primary-color); font-weight: bold;">450 ر.س</p>
-                                <button class="btn btn-primary" style="width: 100%; margin-top: 10px; padding: 5px;">أضف للسلة</button>
-                            </div>
-                            <div class="demo-product">
-                                <div class="demo-img" style="background: #dcfce7;"></div>
-                                <h4>مسك الختام</h4>
-                                <p style="color: var(--primary-color); font-weight: bold;">120 ر.س</p>
-                                <button class="btn btn-primary" style="width: 100%; margin-top: 10px; padding: 5px;">أضف للسلة</button>
-                            </div>
-                            <div class="demo-product">
-                                <div class="demo-img" style="background: #fef3c7;"></div>
-                                <h4>بخور الكم</h4>
-                                <p style="color: var(--primary-color); font-weight: bold;">85 ر.س</p>
-                                <button class="btn btn-primary" style="width: 100%; margin-top: 10px; padding: 5px;">أضف للسلة</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- الفوتر -->
-        <footer>
-            <div class="container">
-                <div class="footer-grid">
-                    <div class="footer-col">
-                        <h3>تجاري</h3>
-                        <p>المنصة الأولى لإنشاء المتاجر الإلكترونية في المنطقة. نساعدك على تحقيق حلمك التجاري.</p>
-                    </div>
-                    <div class="footer-col">
-                        <h3>روابط سريعة</h3>
-                        <ul>
-                            <li><a href="#">الرئيسية</a></li>
-                            <li><a href="#">عن المنصة</a></li>
-                            <li><a href="#">الأسعار</a></li>
-                            <li><a href="#">المدونة</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-col">
-                        <h3>الدعم</h3>
-                        <ul>
-                            <li><a href="#">مركز المساعدة</a></li>
-                            <li><a href="#">الشروط والأحكام</a></li>
-                            <li><a href="#">سياسة الخصوصية</a></li>
-                            <li><a href="#">تواصل معنا</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-col">
-                        <h3>تواصل معنا</h3>
-                        <p>info@tajari.com</p>
-                        <p>920000000</p>
-                        <div style="margin-top: 15px; font-size: 20px;">
-                            🐦 📘 📸
-                        </div>
-                    </div>
-                </div>
-                <div class="copyright">
-                    جميع الحقوق محفوظة © 2023 منصة تجاري
-                </div>
-            </div>
-        </footer>
-    </div>
-
-    <!-- لوحة التحكم (Dashboard) - مخفية افتراضياً -->
-    <div id="dashboard-view">
-        <div class="dashboard-header">
-            <div style="font-weight: bold; font-size: 1.2rem;">لوحة تحكم التاجر</div>
-            <div style="display: flex; align-items: center; gap: 10px;">
-                <span>مرحباً، <strong>أحمد محمد</strong></span>
-                <button class="btn btn-outline" style="padding: 5px 15px; font-size: 0.8rem;" onclick="logout()">خروج</button>
-            </div>
-        </div>
-        <div class="dashboard-grid">
-            <div class="sidebar">
-                <ul class="sidebar-menu">
-                    <li class="active">📊 نظرة عامة</li>
-                    <li>📦 الطلبات</li>
-                    <li>🛍️ المنتجات</li>
-                    <li>👥 العملاء</li>
-                    <li>⚙️ إعدادات المتجر</li>
-                </ul>
-            </div>
-            <div class="main-content">
-                <h2 style="margin-bottom: 20px;">نظرة عامة على متجرك</h2>
-                
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-label">إجمالي المبيعات</div>
-                        <div class="stat-value">12,450 ر.س</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-label">عدد الطلبات</div>
-                        <div class="stat-value">45</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-label">المنتجات النشطة</div>
-                        <div class="stat-value">12</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-label">الزيارات اليوم</div>
-                        <div class="stat-value">320</div>
-                    </div>
-                </div>
-
-                <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
-                    <h3 style="margin-bottom: 15px;">آخر الطلبات</h3>
-                    <table style="width: 100%; border-collapse: collapse;">
-                        <thead>
-                            <tr style="text-align: right; border-bottom: 1px solid #eee; color: #6b7280;">
-                                <th style="padding: 10px;">رقم الطلب</th>
-                                <th style="padding: 10px;">العميل</th>
-                                <th style="padding: 10px;">المبلغ</th>
-                                <th style="padding: 10px;">الحالة</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr style="border-bottom: 1px solid #f3f4f6;">
-                                <td style="padding: 15px 10px;">#1023</td>
-                                <td style="padding: 15px 10px;">سارة العلي</td>
-                                <td style="padding: 15px 10px;">450 ر.س</td>
-                                <td style="padding: 15px 10px;"><span style="background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 10px; font-size: 12px;">مكتمل</span></td>
-                            </tr>
-                            <tr style="border-bottom: 1px solid #f3f4f6;">
-                                <td style="padding: 15px 10px;">#1024</td>
-                                <td style="padding: 15px 10px;">خالد يوسف</td>
-                                <td style="padding: 15px 10px;">120 ر.س</td>
-                                <td style="padding: 15px 10px;"><span style="background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 10px; font-size: 12px;">قيد المعالجة</span></td>
-                            </tr>
-                            <tr>
-                                <td style="padding: 15px 10px;">#1025</td>
-                                <td style="padding: 15px 10px;">منى سعيد</td>
-                                <td style="padding: 15px 10px;">85 ر.س</td>
-                                <td style="padding: 15px 10px;"><span style="background: #fee2e2; color: #991b1b; padding: 2px 8px; border-radius: 10px; font-size: 12px;">ملغي</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- نافذة تسجيل الدخول (Modal) -->
-    <div class="modal-overlay" id="loginModal">
-        <div class="modal-content">
-            <span class="close-modal" onclick="closeLoginModal()">&times;</span>
-            <h2 style="text-align: center; margin-bottom: 20px;">تسجيل الدخول</h2>
-            <p style="text-align: center; color: #6b7280; margin-bottom: 30px;">أدخل بياناتك للوصول إلى لوحة التحكم</p>
+    <!-- واجهة الهيرو الرئيسية -->
+    <section class="hero">
+        <div class="container hero-grid">
             
-            <form id="loginForm" onsubmit="handleLogin(event)">
-                <div class="form-group">
-                    <label for="email">البريد الإلكتروني</label>
-                    <input type="email" id="email" placeholder="name@example.com" required>
-                </div>
-                <div class="form-group">
-                    <label for="password">كلمة المرور</label>
-                    <input type="password" id="password" placeholder="••••••••" required>
-                </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%;">دخول</button>
-            </form>
-            <p style="text-align: center; margin-top: 20px; font-size: 14px; color: #6b7280;">
-                ليس لديك حساب؟ <a href="#" style="color: var(--primary-color); font-weight: 600;">أنشئ متجرك الآن</a>
-            </p>
-        </div>
-    </div>
-
-    <script>
-        // دالة لفتح نافذة الدخول
-        function openLoginModal() {
-            document.getElementById('loginModal').classList.add('active');
-        }
-
-        // دالة لإغلاق نافذة الدخول
-        function closeLoginModal() {
-            document.getElementById('loginModal').classList.remove('active');
-        }
-
-        // إغلاق النافذة عند الضغط خارجها
-        document.getElementById('loginModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeLoginModal();
-            }
-        });
-
-        // محاكاة عملية الدخول
-        function handleLogin(e) {
-            e.preventDefault();
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-
-            // محاكاة تحميل بسيط
-            const btn = e.target.querySelector('button');
-            const originalText = btn.innerText;
-            btn.innerText = 'جاري التحقق...';
-            btn.disabled = true;
-
-            setTimeout(() => {
-                // نجاح الدخول (محاكاة)
-                closeLoginModal();
-                document.getElementById('public-view').style.display = 'none';
-                document.getElementById('dashboard-view').style.display = 'block';
+            <!-- النصوص -->
+            <div class="hero-text">
+                <h1>متجرك الإلكتروني،<br><span style="color: var(--accent-green);">جاهز خلال دقائق</span></h1>
+                <p>منتجات مادية، منتجات رقمية، أو أكلات وحلويات – اجمع منتجاتك وطلباتك ومدفوعاتك في متجر واحد، بدون خبرة تقنية وبدون تعقيد.</p>
                 
-                // تغيير الأزرار في الهيدر
-                document.getElementById('loginBtn').style.display = 'none';
-                document.getElementById('signupBtn').style.display = 'none';
-                document.getElementById('logoutBtn').style.display = 'inline-block';
+                <div class="hero-badges">
+                    <div class="badge-item">📦 منتجات مادية</div>
+                    <div class="badge-item">💻 منتجات رقمية</div>
+                    <div class="badge-item">🍔 أكلات وحلويات</div>
+                </div>
 
-                btn.innerText = originalText;
-                btn.disabled = false;
-                document.getElementById('loginForm').reset();
-            }, 1000);
-        }
+                <div class="cta-group">
+                    <button class="btn-primary" style="padding: 12px 30px; font-size: 1.1rem;">ابدأ مجاناً ←</button>
+                    <button class="btn-secondary">كيف تبدأ؟</button>
+                </div>
 
-        // تسجيل الخروج
-        function logout() {
-            document.getElementById('dashboard-view').style.display = 'none';
-            document.getElementById('public-view').style.display = 'block';
+                <div class="trust-indicators">
+                    <div class="trust-item"><span class="check-icon">✔</span> بدون بطاقة ائمانية</div>
+                    <div class="trust-item"><span class="check-icon">✔</span> إلغاء في أي وقت</div>
+                </div>
+            </div>
+
+            <!-- واجهة المحاكاة (Mockup) -->
+            <div class="hero-image">
+                <div class="dashboard-mockup">
+                    <div class="mockup-header">
+                        <div class="url-bar">yourstore.com</div>
+                        <div style="display: flex; gap: 5px;">
+                            <span style="width: 10px; height: 10px; background: #cbd5e1; border-radius: 50%;"></span>
+                            <span style="width: 10px; height: 10px; background: #cbd5e1; border-radius: 50%;"></span>
+                            <span style="width: 10px; height: 10px; background: #cbd5e1; border-radius: 50%;"></span>
+                        </div>
+                    </div>
+
+                    <div class="stats-row">
+                        <div class="stat-box">
+                            <div class="stat-label">المبيعات</div>
+                            <div class="stat-value">48,250</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">الطلبات</div>
+                            <div class="stat-value">312</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">العملاء</div>
+                            <div class="stat-value">1,204</div>
+                        </div>
+                    </div>
+
+                    <!-- رسم بياني بسيط -->
+                    <div class="chart-placeholder">
+                        <div class="bar" style="height: 60%;"></div>
+                        <div class="bar" style="height: 80%;"></div>
+                        <div class="bar" style="height: 50%;"></div>
+                        <div class="bar" style="height: 90%;"></div>
+                        <div class="bar" style="height: 40%;"></div>
+                        <div class="bar" style="height: 70%;"></div>
+                        <div class="bar" style="height: 55%;"></div>
+                    </div>
+
+                    <div class="order-list">
+                        <div class="order-item">
+                            <span>طلب جديد #1042</span>
+                            <span style="font-weight: bold;">350 ر.س</span>
+                        </div>
+                        <div class="order-item">
+                            <span>طلب جديد #1041</span>
+                            <span style="font-weight: bold;">120 ر.س</span>
+                        </div>
+                    </div>
+
+                    <!-- البطاقة العائمة -->
+                    <div class="floating-card">
+                        <div style="background: #dcfce7; padding: 8px; border-radius: 50%; color: #166534;">↗</div>
+                        <div>
+                            <div style="font-size: 12px; color: #64748b;">نمو المبيعات</div>
+                            <div style="font-weight: 800; color: var(--primary-dark);">+24% هذا الشهر</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المميزات -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <h2 style="color: var(--accent-green); font-size: 1rem; font-weight: 700; margin-bottom: 10px;">المميزات</h2>
+            <h2 class="section-title">كل ما يحتاجه متجرك في مكان واحد</h2>
             
-            // استعادة الأزرار
-            document.getElementById('loginBtn').style.display = 'inline-block';
-            document.getElementById('signupBtn').style.display = 'inline-block';
-            document.getElementById('logoutBtn').style.display = 'none';
-        }
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon-circle">🎨</div>
+                    <h3>تصاميم جاهزة واحترافية</h3>
+                    <p style="color: var(--text-muted); margin-top: 10px;">اختر من بين مجموعة متنوعة من القوالب الجاهزة والمخصصة لكل نوع من الأنشطة التجارية.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-circle">💳</div>
+                    <h3>بوابات دفع متعددة وآمنة</h3>
+                    <p style="color: var(--text-muted); margin-top: 10px;">ربط فوري مع مدى، فيزا، ماستركارد، Apple Pay، و STC Pay لضمان وصول أموالك بأمان.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-circle">🚚</div>
+                    <h3>شحن ذكي وسهل</h3>
+                    <p style="color: var(--text-muted); margin-top: 10px;">ربط مباشر مع شركات الشحن المحلية والدولية لحساب التكلفة وإنشاء بوليصات الشحن بضغطة زر.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-circle">📊</div>
+                    <h3>لوحة تحكم شاملة</h3>
+                    <p style="color: var(--text-muted); margin-top: 10px;">أدر طلباتك، مخزونك، وعملائك بسهولة تامة مع تقارير تفصيلية تساعدك على اتخاذ القرار.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-circle">📢</div>
+                    <h3>تسويق ومبيعات</h3>
+                    <p style="color: var(--text-muted); margin-top: 10px;">أدوات قوية لإنشاء الخصومات والكوبونات، وتكامل مباشر مع منصات التواصل الاجتماعي.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-circle">🛡️</div>
+                    <h3>حماية وأمان عالي</h3>
+                    <p style="color: var(--text-muted); margin-top: 10px;">شهادات SSL مجانية وحماية قوية لبيانات عملائك لضمان تجربة تسوق آمنة وموثوقة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        // دالة بسيطة لإظهار/إخفاء قسم المعاينة
-        function togglePreview() {
-            const previewBox = document.getElementById('store-preview-box');
-            if (previewBox.classList.contains('hidden')) {
-                previewBox.classList.remove('hidden');
-                // تأثير حركي بسيط عند الظهور
-                previewBox.style.opacity = 0;
-                setTimeout(() => {
-                    previewBox.style.transition = 'opacity 0.5s';
-                    previewBox.style.opacity = 1;
-                }, 10);
-            } else {
-                previewBox.classList.add('hidden');
-            }
-        }
+    <!-- الفوتر -->
+    <footer style="background: var(--primary-dark); color: white; padding: 60px 0 20px;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px;">
+                <div>
+                    <h3 style="margin-bottom: 20px;">متاجر</h3>
+                    <p style="color: #94a3b8; line-height: 1.6;">المنصة السعودية الأولى لإنشاء المتاجر الإلكترونية. نساعدك على تحقيق حلمك التجاري بكل سهولة.</p>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 20px;">روابط سريعة</h3>
+                    <ul style="line-height: 2;">
+                        <li><a href="#" style="color: #94a3b8;">الرئيسية</a></li>
+                        <li><a href="#" style="color: #94a3b8;">عن المنصة</a></li>
+                        <li><a href="#" style="color: #94a3b8;">الأسعار</a></li>
+                        <li><a href="#" style="color: #94a3b8;">المدونة</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 20px;">الدعم</h3>
+                    <ul style="line-height: 2;">
+                        <li><a href="#" style="color: #94a3b8;">مركز المساعدة</a></li>
+                        <li><a href="#" style="color: #94a3b8;">الشروط والأحكام</a></li>
+                        <li><a href="#" style="color: #94a3b8;">سياسة الخصوصية</a></li>
+                        <li><a href="#" style="color: #94a3b8;">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 20px;">تواصل معنا</h3>
+                    <p style="color: #94a3b8;">info@matajer.com</p>
+                    <p style="color: #94a3b8;">920000000</p>
+                    <div style="margin-top: 15px; font-size: 20px;">🐦 📘 📸</div>
+                </div>
+            </div>
+            <div style="border-top: 1px solid #334155; padding-top: 20px; text-align: center; color: #64748b; font-size: 14px;">
+                جميع الحقوق محفوظة © 2023 منصة متاجر
+            </div>
+        </div>
+    </footer>
 
-        // تفعيل القائمة في الجوال (بسيط)
-        const menuBtn = document.querySelector('.mobile-menu-btn');
-        const navLinks = document.querySelector('.nav-links');
-        
-        menuBtn.addEventListener('click', () => {
-            if (navLinks.style.display === 'flex') {
-                navLinks.style.display = 'none';
-            } else {
-                navLinks.style.display = 'flex';
-                navLinks.style.flexDirection = 'column';
-                navLinks.style.position = 'absolute';
-                navLinks.style.top = '70px';
-                navLinks.style.right = '0';
-                navLinks.style.background = 'white';
-                navLinks.style.width = '100%';
-                navLinks.style.padding = '20px';
-                navLinks.style.boxShadow = '0 10px 15px rgba(0,0,0,0.1)';
-            }
-        });
-    </script>
 </body>
 </html>
