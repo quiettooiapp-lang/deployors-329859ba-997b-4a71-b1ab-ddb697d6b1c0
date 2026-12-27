@@ -4,9 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>متاجر | منصة التجارة الإلكترونية الأولى</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
         :root {
@@ -28,13 +25,13 @@
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'IBM Plex Sans Arabic', sans-serif; }
         
-        body { background-color: var(--bg-body); color: var(--text-main); line-height: 1.7; overflow-x: hidden; display: flex; flex-direction: column; min-height: 100vh; }
+        body { background-color: var(--bg-body); color: var(--text-main); line-height: 1.7; overflow-x: hidden; display: flex; flex-direction: column; min-height: 100vh; scroll-behavior: smooth; }
         
         .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
 
         /* Header */
         header { 
-            background: rgba(255, 255, 255, 0.85); 
+            background: rgba(255, 255, 255, 0.95); 
             backdrop-filter: blur(16px); 
             position: sticky; top: 0; z-index: 100; 
             border-bottom: 1px solid rgba(226, 232, 240, 0.6);
@@ -255,10 +252,10 @@
                 متاجر
             </a>
             <nav class="nav-links">
-                <a href="#">الرئيسية</a>
-                <a href="#">المميزات</a>
-                <a href="#">الأسعار</a>
-                <a href="#">قصص النجاح</a>
+                <a href="#home">الرئيسية</a>
+                <a href="#features">المميزات</a>
+                <a href="#pricing">الأسعار</a>
+                <a href="#contact">تواصل معنا</a>
             </nav>
             <div style="display: flex; gap: 12px;">
                 <button class="btn btn-outline">دخول</button>
@@ -268,7 +265,7 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="hero">
+    <section id="home" class="hero">
         <div class="container hero-grid">
             <div class="hero-content">
                 <h1 class="hero-title">منصة سعودية للتجارة<br><span style="color: var(--brand-primary);">الإلكترونية المتكاملة</span></h1>
@@ -360,7 +357,7 @@
     </section>
 
     <!-- Features -->
-    <section class="features">
+    <section id="features" class="features">
         <div class="container">
             <div class="section-header">
                 <h2>كل ما يحتاجه متجرك في مكان واحد</h2>
@@ -402,7 +399,7 @@
     </section>
 
     <!-- Pricing Section -->
-    <section class="pricing">
+    <section id="pricing" class="pricing">
         <div class="container">
             <div class="section-header">
                 <h2>خطط أسعار مرنة تناسب الجميع</h2>
@@ -500,7 +497,7 @@
     </section>
 
     <!-- Contact Section -->
-    <section class="contact-section">
+    <section id="contact" class="contact-section">
         <div class="container">
             <div class="contact-container">
                 <div class="contact-info">
