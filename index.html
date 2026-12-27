@@ -141,6 +141,50 @@
         .type-card h3 { font-size: 1.4rem; margin-bottom: 10px; font-weight: 700; }
         .type-card p { font-size: 15px; color: var(--text-muted); }
 
+        /* Pricing Section */
+        .pricing { padding: 100px 0; background: white; }
+        .pricing-toggle { display: flex; justify-content: center; align-items: center; gap: 16px; margin-bottom: 60px; }
+        .toggle-switch {
+            position: relative; width: 60px; height: 32px; background: #CBD5E1; border-radius: 50px; cursor: pointer; transition: 0.3s;
+        }
+        .toggle-switch.active { background: var(--brand-primary); }
+        .toggle-knob {
+            position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; background: white; border-radius: 50%; transition: 0.3s;
+        }
+        .toggle-switch.active .toggle-knob { left: 32px; }
+        
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; max-width: 1000px; margin: 0 auto; }
+        .price-card { 
+            background: #F8FAFC; border-radius: 24px; padding: 40px; border: 1px solid var(--border-light); 
+            transition: 0.3s; position: relative;
+        }
+        .price-card.popular { background: #0F172A; color: white; border-color: #0F172A; }
+        .price-card.popular h3, .price-card.popular p { color: white; }
+        .price-card.popular .price { color: white; }
+        .price-card.popular .period { color: #94A3B8; }
+        .price-card.popular ul li { border-bottom-color: #1E293B; }
+        .price-card.popular ul li svg { stroke: var(--brand-primary); }
+        
+        .popular-badge { 
+            position: absolute; top: -14px; left: 50%; transform: translateX(-50%); 
+            background: var(--brand-primary); color: white; padding: 6px 16px; 
+            border-radius: 50px; font-size: 13px; font-weight: 600;
+        }
+        
+        .plan-name { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+        .plan-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+        .price { font-size: 3rem; font-weight: 800; color: var(--text-main); display: flex; align-items: baseline; gap: 4px; }
+        .price span { font-size: 1rem; font-weight: 500; color: var(--text-muted); }
+        .period { font-size: 14px; color: var(--text-muted); margin-bottom: 32px; display: block; }
+        
+        .features-list { list-style: none; margin-bottom: 32px; }
+        .features-list li { 
+            padding: 12px 0; border-bottom: 1px solid var(--border-light); 
+            display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--text-main);
+        }
+        .features-list li:last-child { border-bottom: none; }
+        .features-list li svg { width: 20px; height: 20px; flex-shrink: 0; }
+
         /* Contact Form */
         .contact-section { padding: 100px 0; }
         .contact-container { background: white; border-radius: 30px; box-shadow: var(--shadow-float); overflow: hidden; display: grid; grid-template-columns: 1fr 1.5fr; border: 1px solid var(--border-light); }
@@ -352,6 +396,104 @@
                     <div class="icon-box">🛡️</div>
                     <h3>SSL مجاني</h3>
                     <p>حماية كاملة لبيانات عملائك ومتجرك بشهادة أمان مجانية مدى الحياة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>خطط أسعار مرنة تناسب الجميع</h2>
+                <p style="color: var(--text-muted);">ابدأ مجاناً وطوّر متجرك مع نمو أعمالك. لا رسوم خفية.</p>
+            </div>
+            
+            <div class="pricing-toggle">
+                <span style="font-weight: 600;">شهري</span>
+                <div class="toggle-switch active" onclick="this.classList.toggle('active')">
+                    <div class="toggle-knob"></div>
+                </div>
+                <span style="font-weight: 600;">سنوي (وفّر ٢٠٪)</span>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h3 class="plan-name">البداية</h3>
+                    <p class="plan-desc">مثالي للمبتدئين والهوايات</p>
+                    <div class="price">٠ <span>ر.س</span></div>
+                    <span class="period">مجاناً للأبد</span>
+                    
+                    <ul class="features-list">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            منتجات غير محدودة
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            لوحة تحكم أساسية
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            دعم عبر البريد
+                        </li>
+                    </ul>
+                    <button class="btn btn-outline" style="width: 100%; justify-content: center;">ابدأ مجاناً</button>
+                </div>
+
+                <div class="price-card popular">
+                    <div class="popular-badge">الأكثر طلباً</div>
+                    <h3 class="plan-name">الاحترافي</h3>
+                    <p class="plan-desc">للمشاريع النامية والمتاجر الصغيرة</p>
+                    <div class="price">٩٩ <span>ر.س / شهر</span></div>
+                    <span class="period">بدون رسوم إعداد</span>
+                    
+                    <ul class="features-list">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            كل مميزات البداية
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            ربط شركات الشحن الذكية
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            تقارير وتحليلات متقدمة
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            قوالب احترافية
+                        </li>
+                    </ul>
+                    <button class="btn btn-primary" style="width: 100%; justify-content: center;">اشترك الآن</button>
+                </div>
+
+                <div class="price-card">
+                    <h3 class="plan-name">المؤسسات</h3>
+                    <p class="plan-desc">للشركات الكبيرة والعلامات التجارية</p>
+                    <div class="price">٢٩٩ <span>ر.س / شهر</span></div>
+                    <span class="period">رسوم معاملات مخفضة</span>
+                    
+                    <ul class="features-list">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            كل مميزات الاحترافي
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            مدير حساب خاص
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            API متكامل
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            أولوية الدعم الفني
+                        </li>
+                    </ul>
+                    <button class="btn btn-outline" style="width: 100%; justify-content: center;">تواصل معنا</button>
                 </div>
             </div>
         </div>
