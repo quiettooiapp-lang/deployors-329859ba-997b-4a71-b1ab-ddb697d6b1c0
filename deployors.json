@@ -1,0 +1,10 @@
+{
+  "name": "موقع Deployors",
+  "entry": "index.html",
+  "format": "static-html",
+  "files": [
+    "index.html",
+    "README.md",
+    "deployors.json"
+  ]
+}
